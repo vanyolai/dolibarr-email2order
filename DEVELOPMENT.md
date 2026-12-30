@@ -1,6 +1,6 @@
 # Development Guide — Email2Order
 
-> Last reviewed: 2026-10-19
+> Last reviewed: 2026-12-30
 
 ## Repository role
 
@@ -63,6 +63,10 @@ Every supplier parser should have representative sanitized fixtures covering:
 - decimal/unit/quantity edge cases.
 
 The generic facade should be tested independently from parser-specific fixtures.
+
+CI checks PHP syntax and runs `tests/*_smoke.php`. The only test so far covers the generic fallback; the supplier parsers have none yet.
+
+Known gap: in a subject like `Rendelés visszaigazolás: AB-12345` the generic fallback finds no reference, because it only looks at the first keyword.
 
 ## Roadmap
 
